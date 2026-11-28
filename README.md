@@ -1,4 +1,9 @@
-<a href="#selected-work"><img src="assets/hero.svg" width="100%" alt="Mukund Mangla. Software engineering and AI/ML. Open to internships."></a>
+<a href="#selected-work">
+  <picture>
+    <source media="(max-width: 650px)" srcset="assets/hero-compact.svg">
+    <img src="assets/hero.svg" width="100%" alt="Mukund Mangla builds software and AI/ML systems. Explore OpsPilot’s approval workflow and Marginalia’s source citations in Selected work.">
+  </picture>
+</a>
 
 <p>
   <a href="https://mukund-mangla-portfolio.vercel.app/"><img src="assets/contact-portfolio.svg" width="140" height="44" alt="Portfolio"></a>

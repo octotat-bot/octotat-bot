@@ -1,10 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-label="Mukund Mangla. Software engineering and AI/ML. Computer science, class of 2028. Open to internships." font-family="Helvetica Neue,Helvetica,Arial,Liberation Sans,sans-serif"><style>.q{animation:q 16s infinite}.a{animation:f 16s infinite}.b{animation:g 16s infinite}.c{animation:h 16s infinite}.tr{animation:tr 14s linear infinite}
-@keyframes q{0%,68%{width:520px}70%{width:0;animation-timing-function:steps(23)}84%,100%{width:520px}}@keyframes f{0%,68%{opacity:1}70%,85%{opacity:0}87%,100%{opacity:1}}@keyframes g{0%,68%{opacity:1}70%,89%{opacity:0}91%,100%{opacity:1}}@keyframes h{0%,68%{opacity:1}70%,93%{opacity:0}95%,100%{opacity:1}}@keyframes tr{to{transform:translateX(1400px)}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style><rect width="1280" height="460" rx="18" fill="#141A45"/><text x="56" y="112" font-size="88" font-weight="700" fill="#F5F7FF" letter-spacing="-2">Mukund Mangla</text>
-<rect x="56" y="146" width="1168" height="52" rx="26" fill="#242C63"/><circle cx="84" cy="172" r="8" fill="none" stroke="#FFC72C" stroke-width="3"/><path d="M90 178l7 7" stroke="#FFC72C" stroke-width="3" stroke-linecap="round"/>
-<clipPath id="q"><rect class="q" x="108" y="150" width="520" height="44"/></clipPath><text clip-path="url(#q)" x="110" y="181" font-size="25" fill="#F5F7FF">What does Mukund build?</text>
-<g class="a" fill="#F5F7FF" font-size="30" font-weight="700"><text x="56" y="256">Software engineering and AI/ML.</text></g>
-<g class="b"><text x="56" y="304" font-size="25" fill="#B4BCE3">I build backends that track a request from submission to approval.</text></g>
-<g class="c"><text x="56" y="346" font-size="25" fill="#B4BCE3">I test retrieval against source pages and ML models on held-out stations.</text></g>
-<path id="t" d="M0 416H1280" stroke="#FF5C7A" stroke-width="8"/><g fill="#F5F7FF" stroke="#141A45" stroke-width="4"><circle cx="160" cy="416" r="10"/><circle cx="480" cy="416" r="10"/><circle cx="800" cy="416" r="10"/><circle cx="1120" cy="416" r="10"/></g>
-<rect class="tr" x="-90" y="406" width="84" height="20" rx="10" fill="#FFC72C"/>
-<text x="1224" y="392" text-anchor="end" font-size="22" font-weight="700" fill="#F5F7FF">Computer science, class of 2028. Open to internships.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="300" viewBox="0 0 1040 300" role="img" aria-labelledby="title" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+  <title id="title">Mukund Mangla · Software engineering and AI/ML. OpsPilot routes requests for approval. Marginalia traces answers to source pages.</title>
+  <style>
+    .train { fill: none; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 4 108; stroke-dashoffset: -48; }
+    .pdf { stroke-dashoffset: -19; }
+    @media (prefers-reduced-motion: no-preference) {
+      .train { animation: travel 5.6s linear infinite; }
+      .pdf { animation-delay: -2.3s; }
+      @keyframes travel { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -107; } }
+    }
+  </style>
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.2" fill="#435083"/></pattern>
+    <path id="approval" pathLength="100" d="M30 58h105q12 0 21 9l74 74q9 9 21 9h125"/>
+    <path id="citation" pathLength="100" d="M30 150h105q12 0 21-9l74-74q9-9 21-9h125"/>
+  </defs>
+  <rect width="1040" height="300" rx="18" fill="#141A45"/>
+  <g fill="#F6F7FF">
+    <text x="39" y="94" font-size="65" font-weight="700" letter-spacing="-2.6">Mukund Mangla</text>
+    <text x="42" y="143" font-size="27" fill="#E0E6FF">Software engineering and AI/ML</text>
+    <g fill="#BAC5E6" font-size="20"><text x="42" y="198">I build approval workflows and tools that cite their sources.</text>
+      <text x="42" y="230">I test ML models on held-out river stations.</text></g>
+  </g>
+  <g transform="translate(608 44)">
+  <g aria-hidden="true">
+    <rect x="0.5" y="0.5" width="405" height="209" rx="16" fill="#171E49" stroke="#394371"/>
+    <rect x="12" y="12" width="382" height="186" rx="10" fill="url(#dots)"/>
+    <g fill="#F6F7FF" font-size="16" font-weight="600">
+      <text x="25" y="39">OpsPilot</text>
+      <text x="380" y="39" text-anchor="end">Source page</text>
+      <text x="25" y="184">Marginalia</text>
+      <text x="380" y="184" text-anchor="end">Approval</text>
+    </g>
+    <use href="#approval" stroke="#F36B8F" fill="none" stroke-width="4"/>
+    <use href="#citation" stroke="#171E49" fill="none" stroke-width="13"/>
+    <use href="#citation" stroke="#43CCB5" fill="none" stroke-width="4"/>
+    <use href="#approval" class="train" stroke="#FFDA78"/>
+    <use href="#citation" class="train pdf" stroke="#C2FFF1"/>
+    <g fill="#171E49" stroke-width="3.5">
+      <g stroke="#FF8AA9"><circle cx="30" cy="58" r="6"/><circle cx="104" cy="58" r="5"/><circle cx="302" cy="150" r="5"/><circle cx="376" cy="150" r="6"/></g>
+      <g stroke="#60E4CB"><circle cx="30" cy="150" r="6"/><circle cx="104" cy="150" r="5"/><circle cx="302" cy="58" r="5"/><circle cx="376" cy="58" r="6"/></g>
+    </g>
+  </g>
+  </g>
+</svg>
