@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="134" viewBox="0 0 640 134" role="img" aria-labelledby="title desc" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+  <title id="title">Following a Marginalia citation</title>
+  <desc id="desc">The remote-work question retrieves the employee policy and cites page 12.</desc>
+  <rect width="640" height="134" rx="16" fill="#141A45"/>
+  <path d="M38 39H475" fill="none" stroke="#27D3B8" stroke-width="4"/>
+  <circle cx="38" cy="39" r="8" fill="#141A45" stroke="#27D3B8" stroke-width="4"/>
+  <text x="30" y="78" fill="#B4BCE3" font-size="16">Question</text>
+  <text x="30" y="108" fill="#F5F7FF" font-size="23" font-weight="700">Remote work</text>
+  <circle cx="256" cy="39" r="8" fill="#141A45" stroke="#27D3B8" stroke-width="4"/>
+  <text x="248" y="78" fill="#B4BCE3" font-size="16">Document</text>
+  <text x="248" y="108" fill="#F5F7FF" font-size="23" font-weight="700">Employee policy</text>
+  <circle cx="475" cy="39" r="8" fill="#141A45" stroke="#27D3B8" stroke-width="4"/>
+  <text x="467" y="78" fill="#B4BCE3" font-size="16">Source</text>
+  <text x="467" y="108" fill="#F5F7FF" font-size="23" font-weight="700">Page 12</text>
+</svg>

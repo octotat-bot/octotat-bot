@@ -1,10 +1,30 @@
 <a href="#selected-work"><img src="assets/hero.svg" width="100%" alt="Mukund Mangla. Software engineering and AI/ML. Open to internships."></a>
 
-[**Portfolio**](https://mukund-mangla-portfolio.vercel.app/) · [Email](mailto:manglamukund123@gmail.com) · [LeetCode](https://leetcode.com/u/Hakka123/)
+[**Portfolio**](https://mukund-mangla-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/mukund-mangla/) · [Email](mailto:manglamukund123@gmail.com) · [LeetCode](https://leetcode.com/u/Hakka123/)
 
 I study Computer Science and AI at Newton School of Technology (class of 2028). I’m looking for software engineering and AI/ML internships.
 
-At **Mindenious** (July 2026), I built Marginalia to answer questions about a PDF and point readers to the page. At **SkillOrbit** (August 2026), I built a resume analyzer that shows how each scoring rule contributed to the result.
+## Internships
+
+### Mindenious · AI/ML Intern
+
+**July 2026 · Remote**
+
+I built **Marginalia** so a reader can ask a question about a PDF and check the answer against the original page. I kept page numbers with each indexed passage and added refusal checks for questions the document leaves open.
+
+<a href="https://github.com/octotat-bot/Marginalia#try-a-question-with-a-known-source"><img src="assets/internship-marginalia.svg" width="640" alt="Marginalia sample: a question about remote work leads to a cited answer on page 12 of the employee policy."></a>
+
+[Try the sample PDF](https://github.com/octotat-bot/Marginalia#try-a-question-with-a-known-source) · [Inspect the evaluation questions](https://github.com/octotat-bot/Marginalia/blob/main/scripts/evaluate.py)
+
+### SkillOrbit · AI Intern
+
+**August 2026 · Remote**
+
+I built **Smart Resume Analyzer** to show how a resume earns its score for a target role. Six weighted criteria determine the score. Optional AI feedback suggests edits after scoring. I checked the rules against 12 synthetic resumes and documented the four cases that scored one band above the reviewer’s label.
+
+<a href="https://github.com/octotat-bot/smart-resume-analyzer/blob/main/docs/evaluation.md"><img src="assets/internship-resume.svg" width="640" alt="One evaluation case: a web developer resume labelled Good by the reviewer scored 90 out of 100, in the Excellent band."></a>
+
+[Explore the analyzer](https://github.com/octotat-bot/smart-resume-analyzer) · [Read the per-resume results](https://github.com/octotat-bot/smart-resume-analyzer/blob/main/docs/evaluation.md)
 
 ## Selected work
 
@@ -36,6 +56,10 @@ At **Mindenious** (July 2026), I built Marginalia to answer questions about a PD
   <a href="https://repetiteapp.github.io/repetite-app/"><img src="https://raw.githubusercontent.com/repetiteapp/repetite-app/main/images/food-dark.webp" width="24%" alt="Repetite food screen"></a>
   <a href="https://repetiteapp.github.io/repetite-app/"><img src="https://raw.githubusercontent.com/repetiteapp/repetite-app/main/images/coach-dark.webp" width="24%" alt="Repetite AI coach screen"></a>
 </p>
+
+## Contribution graph
+
+<a href="https://github.com/users/octotat-bot/contributions"><img src="https://ghchart.rshah.org/27d3b8/octotat-bot" width="100%" alt="Calendar of Mukund Mangla’s public GitHub contributions over the past year. Select it to see the daily calendar on GitHub."></a>
 
 ## More projects
 
