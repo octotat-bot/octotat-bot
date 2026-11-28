@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="128" viewBox="0 0 860 128" role="img" aria-labelledby="title">
+  <title id="title">Computer Science and AI at Newton School of Technology, class of 2028. Open to software engineering and AI/ML internships.</title>
+  <rect x="0.75" y="0.75" width="858.5" height="126.5" rx="16" fill="#141A45" stroke="#394374" stroke-width="1.5"/>
+  <path d="M148 32h240q7 0 12 5l8 8q5 5 12 5h7q7 0 12-6l7-10" fill="none" stroke="#586393" stroke-width="3"/>
+  <circle cx="25" cy="32" r="6" fill="#141A45" stroke="#FFC72C" stroke-width="3"/>
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="47" y="37" fill="#FFC72C" font-size="12" font-weight="700" letter-spacing="1.4">EDUCATION</text>
+    <text x="47" y="69" fill="#F6F7FF" font-size="25" font-weight="700">Computer Science &amp; AI</text>
+    <text x="47" y="94" fill="#C5CDE9" font-size="16">Newton School of Technology · Class of 2028</text>
+  </g>
+  <circle cx="444" cy="32" r="6" fill="#141A45" stroke="#45DDC4" stroke-width="3"/>
+  <g font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="466" y="37" fill="#45DDC4" font-size="12" font-weight="700" letter-spacing="1.4">AVAILABILITY</text>
+    <text x="466" y="69" fill="#F6F7FF" font-size="25" font-weight="700">Open to internships</text>
+    <text x="466" y="94" fill="#C5CDE9" font-size="16">Software engineering and AI/ML</text>
+  </g>
+</svg>

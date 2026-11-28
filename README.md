@@ -1,8 +1,16 @@
 <a href="#selected-work"><img src="assets/hero.svg" width="100%" alt="Mukund Mangla. Software engineering and AI/ML. Open to internships."></a>
 
-[**Portfolio**](https://mukund-mangla-portfolio.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/mukund-mangla/) · [Email](mailto:manglamukund123@gmail.com) · [LeetCode](https://leetcode.com/u/Hakka123/)
+<p>
+  <a href="https://mukund-mangla-portfolio.vercel.app/"><img src="assets/contact-portfolio.svg" width="140" height="44" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/mukund-mangla/"><img src="assets/contact-linkedin.svg" width="140" height="44" alt="LinkedIn"></a>
+  <a href="mailto:manglamukund123@gmail.com"><img src="assets/contact-email.svg" width="140" height="44" alt="Email"></a>
+  <a href="https://leetcode.com/u/Hakka123/"><img src="assets/contact-leetcode.svg" width="140" height="44" alt="LeetCode"></a>
+</p>
 
-I study Computer Science and AI at Newton School of Technology (class of 2028). I’m looking for software engineering and AI/ML internships.
+<picture>
+  <source media="(max-width: 650px)" srcset="assets/intro-compact.svg">
+  <img src="assets/intro.svg" width="100%" alt="I study Computer Science and AI at Newton School of Technology, class of 2028. I’m open to software engineering and AI/ML internships.">
+</picture>
 
 ## Internships
 
