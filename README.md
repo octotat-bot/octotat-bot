@@ -6,7 +6,7 @@
 </a>
 
 <p>
-  <a href="https://mukund-mangla-portfolio.vercel.app/"><img src="assets/contact-portfolio.svg" width="140" height="44" alt="Portfolio"></a>
+  <a href="https://mukund-mangla.vercel.app/"><img src="assets/contact-portfolio.svg" width="140" height="44" alt="Portfolio"></a>
   <a href="https://www.linkedin.com/in/mukund-mangla/"><img src="assets/contact-linkedin.svg" width="140" height="44" alt="LinkedIn"></a>
   <a href="mailto:manglamukund123@gmail.com"><img src="assets/contact-email.svg" width="140" height="44" alt="Email"></a>
   <a href="https://leetcode.com/u/Hakka123/"><img src="assets/contact-leetcode.svg" width="140" height="44" alt="LeetCode"></a>
@@ -24,7 +24,7 @@ Computer Science &amp; AI student at Newton School of Technology (class of 2028)
 
 <a href="https://github.com/users/octotat-bot/contributions"><img src="cards/activity.svg" width="100%" alt="Public GitHub contributions: monthly totals, active days, streak and contribution calendar."></a>
 
-[View the live GitHub contribution calendar](https://github.com/users/octotat-bot/contributions)
+[View the live GitHub contribution calendar](https://github.com/users/octotat-bot/contributions) · [Dashboard refresh](https://github.com/octotat-bot/octotat-bot/actions/workflows/profile-cards.yml)
 
 ## Internships
 

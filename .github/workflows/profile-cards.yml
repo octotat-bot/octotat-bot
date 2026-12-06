@@ -1,0 +1,33 @@
+name: Refresh profile contribution cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/render_activity.py'
+      - '.github/workflows/profile-cards.yml'
+permissions:
+  contents: write
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate renderer
+        run: python3 scripts/render_activity.py --self-test
+      - name: Render actual public contribution counts
+        run: python3 scripts/render_activity.py
+      - name: Publish updated cards
+        run: |
+          git add cards/activity.svg data/contributions.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public contribution dashboard"
+          git push
