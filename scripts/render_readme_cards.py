@@ -228,7 +228,8 @@ def hero():
         )
         x += w + 10
     # handle
-    b += (
+    if not os.path.isfile(P("assets", "ascii-portrait.png")):
+        b += (
         f'<text class="serif" x="760" y="160" text-anchor="middle" font-size="30" font-style="italic" fill="{INK}" '
         f'style="{anim("fade", 1, 1.0)}">@{e(USER)}</text>'
         f'<text x="760" y="186" text-anchor="middle" font-size="12" letter-spacing="1" fill="{MUTE}" '
@@ -420,13 +421,13 @@ def repo_card(i, repo):
             x += 34 + len(lang["name"]) * 7
         b += f'<path transform="translate({x},{H-37}) scale(.75)" d="M9 1l2.6 5.4 5.9.8-4.3 4.1 1 5.8L9 14.4 3.8 17.1l1-5.8L.5 7.2l5.9-.8z" fill="none" stroke="{MUTE}" stroke-width="1.6" stroke-linejoin="round"/>'
         b += f'<text x="{x+18}" y="{H-26}" font-size="12" fill="{MUTE}">{repo.get("stargazerCount", 0)}</text>'
-        b += f'<text x="{W-26}" y="46" text-anchor="end" font-size="11" letter-spacing="1.5" fill="{BURG_HI}" font-weight="600">PINNED</text>'
+        b += f'<text x="{W-26}" y="46" text-anchor="end" font-size="11" letter-spacing="1.5" fill="{BURG_HI}" font-weight="600">{("FEATURED" if repo.get("featured") else "PINNED")}</text>'
     else:
         b += f'<text class="serif" x="26" y="66" font-size="30" font-style="italic" fill="{MUTE}">Pin a repository</text>'
         b += f'<text x="27" y="96" font-size="13" fill="{MUTE}">Pin up to 6 repos on your profile and they appear here.</text>'
     b += "</g>"
     name = repo["name"] if repo else "Empty slot"
-    return svg(W, H, b, "", f"Pinned repository: {name}", ("serif", "serifi", "s4", "s6"))
+    return svg(W, H, b, "", f"Repository: {name}", ("serif", "serifi", "s4", "s6"))
 
 
 # ---------- now building ----------
