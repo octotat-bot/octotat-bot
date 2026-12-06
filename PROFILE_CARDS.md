@@ -12,4 +12,4 @@ python3 scripts/fetch_fonts.py
 STATIC=1 CARD_OUTPUT_DIR=preview python3 scripts/render_readme_cards.py
 ```
 
-Open preview/hero.svg in a browser. For the animated README use the renderer without STATIC. Add a future transparent ASCII portrait at assets/ascii-portrait.png; the renderer embeds it if present. No placeholder photo is generated.
+Open preview/hero.svg in a browser. For the animated README use the renderer without STATIC. The editorial side-profile portrait is embedded from assets/editorial-portrait.jpg; replace that local asset to update the hero.

@@ -190,7 +190,7 @@ def hero():
     b = card_bg(W, H)
     b += f'<g clip-path="url(#cardclip)">'
     b += f'<circle cx="760" cy="150" r="260" fill="url(#glow)"/>'
-    rings = [] if os.path.isfile(P("assets", "ascii-portrait.txt")) else [(90, .35), (150, .22), (215, .14), (290, .08)]
+    rings = [] if os.path.isfile(P("assets", "editorial-portrait.jpg")) else [(90, .35), (150, .22), (215, .14), (290, .08)]
     for i, (r, op) in enumerate(rings):
         b += (
             f'<circle class="o" cx="760" cy="150" r="{r}" fill="none" stroke="{BURG_HI}" stroke-opacity="{op}" '
@@ -228,35 +228,17 @@ def hero():
             f'<text x="{x + w/2:.0f}" y="308" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1.6" fill="{INK}">{e(t)}</text></g>'
         )
         x += w + 10
-    # ASCII portrait derived from the supplied left-facing photo.
-    # Keep it as real SVG text: no external image or font requests.
-    portrait = P("assets", "ascii-portrait.txt")
+    # Editorial portrait, embedded as a local JPEG data URI.
+    portrait = P("assets", "editorial-portrait.jpg")
     if os.path.isfile(portrait):
-        rows = Path(portrait).read_text(encoding="utf-8").splitlines()
-        # SVG renderers may collapse whitespace. Place runs explicitly to retain
-        # the silhouette; size the whole grid to the allotted right-hand area.
-        import re
-        cols=max(map(len,rows),default=1)
-        dx=min(3.15, 275/cols)
-        dy=min(5.75, 278/max(len(rows),1))
-        x0=900-23-cols*dx
-        y0=(H-len(rows)*dy)/2+dy
-        b += f'<g fill="{INK}" style="{anim("fade",1.1,.8)}">'
-        for i, row in enumerate(rows):
-            for run in re.finditer(r"\S+", row):
-                chars=run.group()
-                b += f'<text x="{x0+run.start()*dx:.3f}" y="{y0+i*dy:.3f}" style="font-family:monospace" font-size="{dy*.94:.3f}" textLength="{len(chars)*dx:.3f}" lengthAdjust="spacingAndGlyphs">{e(chars)}</text>'
-        b += "</g>"
-    elif os.path.isfile(P("assets", "ascii-portrait.png")):
-        raw = base64.b64encode(open(P("assets","ascii-portrait.png"),"rb").read()).decode()
-        b += f'<image x="620" y="24" width="260" height="280" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{raw}" style="{anim("fade",.9,.9)}"/>'
+        raw=base64.b64encode(Path(portrait).read_bytes()).decode("ascii")
+        b+=f'<g class="o" style="{anim("rise",.85,.6)}">'
+        b+=f'<rect x="640" y="20" width="237" height="290" rx="12" fill="{BURG_DEEP}" stroke="{BURG}"/>'
+        b+='<defs><clipPath id="portraitclip"><rect x="653" y="32" width="211" height="255" rx="6"/></clipPath></defs>'
+        b+=f'<image x="653" y="32" width="211" height="255" preserveAspectRatio="xMidYMid slice" clip-path="url(#portraitclip)" href="data:image/jpeg;base64,{raw}"/>'
+        b+=f'<text x="758.5" y="301" text-anchor="middle" font-size="9" letter-spacing="2" fill="{INK}">M / M</text></g>'
     else:
-        b += (
-            f'<text class="serif" x="760" y="160" text-anchor="middle" font-size="30" font-style="italic" fill="{INK}" '
-            f'style="{anim("fade", 1, 1.0)}">@{e(USER)}</text>'
-            f'<text x="760" y="186" text-anchor="middle" font-size="12" letter-spacing="1" fill="{MUTE}" '
-            f'style="{anim("fade", 1, 1.2)}">{e(CFG["site"].replace("https://", ""))}</text>'
-        )
+        b+=f'<text class="serif" x="760" y="160" text-anchor="middle" font-size="30" font-style="italic" fill="{INK}">@{e(USER)}</text>'
     return svg(W, H, b, defs, f"{CFG['name']} - {CFG['tagline']}", ("serif", "serifi", "s4", "s6"))
 
 
