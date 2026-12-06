@@ -190,7 +190,8 @@ def hero():
     b = card_bg(W, H)
     b += f'<g clip-path="url(#cardclip)">'
     b += f'<circle cx="760" cy="150" r="260" fill="url(#glow)"/>'
-    for i, (r, op) in enumerate([(90, .35), (150, .22), (215, .14), (290, .08)]):
+    rings = [] if os.path.isfile(P("assets", "ascii-portrait.txt")) else [(90, .35), (150, .22), (215, .14), (290, .08)]
+    for i, (r, op) in enumerate(rings):
         b += (
             f'<circle class="o" cx="760" cy="150" r="{r}" fill="none" stroke="{BURG_HI}" stroke-opacity="{op}" '
             f'style="{anim("breathe", 7 + i, i * .6, "ease-in-out", True)}"/>'
@@ -232,10 +233,19 @@ def hero():
     portrait = P("assets", "ascii-portrait.txt")
     if os.path.isfile(portrait):
         rows = Path(portrait).read_text(encoding="utf-8").splitlines()
-        b += f'<g xml:space="preserve" fill="{INK}" opacity=".93" style="{anim("fade",1.1,.8)}">'
+        # SVG renderers may collapse whitespace. Place runs explicitly to retain
+        # the silhouette; size the whole grid to the allotted right-hand area.
+        import re
+        cols=max(map(len,rows),default=1)
+        dx=min(3.15, 275/cols)
+        dy=min(5.75, 278/max(len(rows),1))
+        x0=900-23-cols*dx
+        y0=(H-len(rows)*dy)/2+dy
+        b += f'<g fill="{INK}" style="{anim("fade",1.1,.8)}">'
         for i, row in enumerate(rows):
-            if row:
-                b += f'<text x="610" y="{32+i*7.15:.2f}" style="font-family:monospace" font-size="6.7" textLength="{len(row)*3.95:.2f}" lengthAdjust="spacingAndGlyphs">{e(row)}</text>'
+            for run in re.finditer(r"\S+", row):
+                chars=run.group()
+                b += f'<text x="{x0+run.start()*dx:.3f}" y="{y0+i*dy:.3f}" style="font-family:monospace" font-size="{dy*.94:.3f}" textLength="{len(chars)*dx:.3f}" lengthAdjust="spacingAndGlyphs">{e(chars)}</text>'
         b += "</g>"
     elif os.path.isfile(P("assets", "ascii-portrait.png")):
         raw = base64.b64encode(open(P("assets","ascii-portrait.png"),"rb").read()).decode()
@@ -511,15 +521,8 @@ def main():
     lines.append("<br/>")
     lines.append(f'<img src="./cards/building.svg" width="100%" alt="Now building"/>')
     lines += ["", "</div>", ""]
-    lines.append(
-        f"<sub>Cards are drawn by <code>scripts/render_readme_cards.py</code> and refreshed daily by a GitHub Action. "
-        f"Last refresh: {dt.datetime.now(dt.timezone.utc).strftime('%d %b %Y')}.</sub>"
-    )
     if os.environ.get("CARD_OUTPUT_DIR"):
         return
-    details_path=P("scripts","profile_details.md")
-    if os.path.isfile(details_path):
-        lines.append(open(details_path,encoding="utf-8").read())
     with open(P("README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print("README.md")
