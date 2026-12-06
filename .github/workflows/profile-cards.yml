@@ -6,8 +6,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'scripts/refresh_contributions.py'
-      - 'scripts/render_readme_cards.py'
+      - 'scripts/**'
+      - 'assets/ascii-portrait.png'
       - '.github/workflows/profile-cards.yml'
       - 'requirements-profile.txt'
 permissions:
@@ -21,19 +21,21 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Install pinned renderer dependencies
+      - name: Install renderer dependencies
         run: python3 -m pip install -r requirements-profile.txt
-      - name: Refresh public contribution JSON
-        run: |
-          python3 scripts/refresh_contributions.py --self-test
-          python3 scripts/refresh_contributions.py
-      - name: Render static preview and validate
+      - name: Fetch profile data
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_READ_TOKEN || github.token }}
+        run: python3 scripts/fetch_data.py || python3 scripts/fetch_public_fallback.py
+      - name: Prepare pinned fonts
+        run: python3 scripts/fetch_fonts.py
+      - name: Validate static cards
         run: STATIC=1 CARD_OUTPUT_DIR="$RUNNER_TEMP/profile-static" python3 scripts/render_readme_cards.py
-      - name: Render animated README cards
+      - name: Render animated cards
         run: python3 scripts/render_readme_cards.py
-      - name: Publish updated cards
+      - name: Publish generated cards
         run: |
-          git add cards data/contributions.json
+          git add cards data README.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

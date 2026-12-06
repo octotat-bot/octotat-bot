@@ -1,22 +1,15 @@
-# Profile card renderer
+# Profile cards
 
-The design follows the portfolio source in octotat-bot/portfolio-website: docs/tokens.json, app/fonts.ts and content/site.ts. Midnight #070b14, burgundy #800020, claret #d0344f and ivory #efe9dc. Anton, Geist and Geist Mono are open-source faces from the pinned Google Fonts revision in the renderer. License notices are in fonts/. Font binaries are cached locally and embedded in each SVG as subset WOFF data URIs. No external font requests are made by the SVG.
+Design adapted from the supplied scripts/profile.json, render_readme_cards.py, fetch_fonts.py and fetch_data.py. Instrument Serif and Geist use pinned open-source font sources, subset into WOFF with pyftsubset. Font notices are in fonts/.
 
-## Preview on macOS or Linux
+The workflow attempts GitHub GraphQL using the built-in token, or an optional repository Actions secret PROFILE_READ_TOKEN if provided. If GraphQL cannot retrieve the public calendar and pinned repositories, it uses the verified public calendar fallback and retains the last known pinned list. No private repository metadata is written. Only add a narrowly scoped token if needed, never paste it into a chat or repository file.
+
+## Static preview
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
 python3 -m pip install -r requirements-profile.txt
+python3 scripts/fetch_fonts.py
 STATIC=1 CARD_OUTPUT_DIR=preview python3 scripts/render_readme_cards.py
 ```
 
-Open preview/hero.svg and the other SVGs in Chrome. STATIC=1 omits both CSS keyframes and SMIL. To preview the whole README locally with static cards, temporarily render to cards/ with STATIC=1, then regenerate animated files before committing.
-
-```sh
-python3 scripts/render_readme_cards.py
-```
-
-The renderer consumes data/contributions.json only; refresh_contributions.py fetches the public calendar separately. The scheduled workflow runs both daily, validates static and animated output, and commits updated cards. Counts are limited to the public calendar. Unknown days are not imputed, totals with + are lower bounds, and unknown streaks are marked with an em dash. Date range is a rolling 365 days (UTC); today's count may be incomplete.
-
-Images use CSS keyframes for all content motion and a decorative SMIL ring in the hero. Reduced-motion CSS disables CSS animation and hides the SMIL-only group; the browser can still advance its hidden SMIL timeline, with no visible motion. The static mode omits the SMIL group completely. No scripts, external image references or foreignObject are present. Image delays are authored relative to individual image load, so lazy loading can shift timing on GitHub.
+Open preview/hero.svg in a browser. For the animated README use the renderer without STATIC. Add a future transparent ASCII portrait at assets/ascii-portrait.png; the renderer embeds it if present. No placeholder photo is generated.

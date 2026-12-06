@@ -1,0 +1,54 @@
+{
+  "username": "octotat-bot",
+  "name": "Mukund Mangla",
+  "line1": "Mukund",
+  "line2": "Mangla",
+  "tagline": "I build frontends, full-stack systems and AI/ML tooling.",
+  "tracks": [
+    "FRONTEND",
+    "FULL STACK",
+    "AI / ML"
+  ],
+  "status": "Web Development Intern at LogicVeda",
+  "site": "https://portfolio-website-five-bice-59.vercel.app",
+  "now_building": [
+    "BumpFix",
+    "Sanket",
+    "Repetite"
+  ],
+  "tiles": [
+    {
+      "label": "ACTIVE DAYS",
+      "key": "active_days",
+      "sub": "days with a contribution"
+    },
+    {
+      "label": "LONGEST STREAK",
+      "key": "longest_streak",
+      "sub": "days in a row"
+    },
+    {
+      "label": "PUBLIC REPOS",
+      "key": "repos",
+      "sub": "shipped in the open"
+    }
+  ],
+  "contact": [
+    [
+      "Portfolio",
+      "https://portfolio-website-five-bice-59.vercel.app"
+    ],
+    [
+      "LinkedIn",
+      "https://www.linkedin.com/in/mukund-mangla/"
+    ],
+    [
+      "Email",
+      "mailto:manglamukund123@gmail.com"
+    ],
+    [
+      "LeetCode",
+      "https://leetcode.com/u/Hakka123/"
+    ]
+  ]
+}
