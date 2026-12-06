@@ -1,0 +1,4 @@
+.font-cache/
+.venv/
+preview/
+__pycache__/
