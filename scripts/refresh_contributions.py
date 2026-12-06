@@ -66,10 +66,10 @@ def fetch():
                 if value is None and cell.get("data-level") == "0":
                     value = 0
             if value is not None:
-                data[date] = value
+                data.setdefault(date, value)
 
     base = f"https://github.com/users/{USER}/contributions"
-    urls = [f"{base}?from={START}&to={TODAY}", base]
+    urls = [base, f"{base}?from={START}&to={TODAY}"]
     for year in sorted({START.year, TODAY.year}):
         urls.append(f"{base}?from={year}-01-01&to={year}-12-31")
     for url in urls:
@@ -81,7 +81,7 @@ def fetch():
             print(f"Calendar request failed: {exc}")
     if len(data) < 300:
         raise RuntimeError(f"Only {len(data)} daily counts recovered; retaining previous card.")
-    print(f"Recovered {len(data)} of 365 dates; missing days remain unknown.")
+    print(f"Recovered {len(data)} of 365 dates; {sum(data.values())} visible contributions; missing days remain unknown.")
     return data
 
 def main():
