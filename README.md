@@ -1,7 +1,7 @@
 <a href="#selected-work">
   <picture>
-    <source media="(max-width: 650px)" srcset="assets/hero-compact.svg">
-    <img src="assets/hero.svg" width="100%" alt="Mukund Mangla builds software and AI/ML systems. Explore OpsPilot’s approval workflow and Marginalia’s source citations in Selected work.">
+    <source media="(max-width: 650px)" srcset="cards/hero-compact.svg">
+    <img src="cards/hero.svg" width="100%" alt="Mukund Mangla — Full-stack and AI/ML engineering. Web Development Intern at LogicVeda.">
   </picture>
 </a>
 
@@ -12,12 +12,26 @@
   <a href="https://leetcode.com/u/Hakka123/"><img src="assets/contact-leetcode.svg" width="140" height="44" alt="LeetCode"></a>
 </p>
 
-<picture>
-  <source media="(max-width: 650px)" srcset="assets/intro-compact.svg">
-  <img src="assets/intro.svg" width="100%" alt="I study Computer Science and AI at Newton School of Technology, class of 2028. I’m open to software engineering and AI/ML internships.">
-</picture>
+Computer Science &amp; AI student at Newton School of Technology (class of 2028). I build full-stack applications, retrieval systems and native mobile products.
+
+<p align="center">
+  <a href="https://github.com/octotat-bot/Ops-Pilot"><img src="cards/full-stack.svg" width="32.5%" alt="Full-stack engineering: approval workflows and APIs"></a>
+  <a href="https://github.com/octotat-bot/RepoMind"><img src="cards/ai-ml.svg" width="32.5%" alt="AI and ML: retrieval systems and model evaluation"></a>
+  <a href="https://repetiteapp.github.io/repetite-app/"><img src="cards/product.svg" width="32.5%" alt="Product engineering: native iOS and SwiftUI"></a>
+</p>
+
+## Engineering activity
+
+<a href="https://github.com/users/octotat-bot/contributions"><img src="cards/activity.svg" width="100%" alt="Public GitHub contributions: monthly totals, active days, streak and contribution calendar."></a>
+
+[View the live GitHub contribution calendar](https://github.com/users/octotat-bot/contributions)
 
 ## Internships
+
+### LogicVeda · Web Development Intern
+
+**December 2026 – Present**
+
 
 ### Mindenious · AI/ML Intern
 
@@ -69,10 +83,6 @@ I built **Smart Resume Analyzer** to show how a resume earns its score for a tar
   <a href="https://repetiteapp.github.io/repetite-app/"><img src="https://raw.githubusercontent.com/repetiteapp/repetite-app/main/images/food-dark.webp" width="24%" alt="Repetite food screen"></a>
   <a href="https://repetiteapp.github.io/repetite-app/"><img src="https://raw.githubusercontent.com/repetiteapp/repetite-app/main/images/coach-dark.webp" width="24%" alt="Repetite AI coach screen"></a>
 </p>
-
-## Contribution graph
-
-<a href="https://github.com/users/octotat-bot/contributions"><img src="https://ghchart.rshah.org/27d3b8/octotat-bot" width="100%" alt="Calendar of Mukund Mangla’s public GitHub contributions over the past year. Select it to see the daily calendar on GitHub."></a>
 
 ## More projects
 
