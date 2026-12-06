@@ -225,9 +225,36 @@ def graph(dates,data):
     body+=label(932,196,f"{missing} UNKNOWN DAYS / GREY",anchor="end")
     return svg(w,h,"Burgundy public contribution heatmap",body,("Geist Mono",))
 
+CONTACTS = [
+    ("portfolio", "PORTFOLIO", "web"),
+    ("linkedin", "LINKEDIN", "in"),
+    ("email", "EMAIL", "mail"),
+    ("leetcode", "LEETCODE", "code"),
+]
+
+def contact(i, item):
+    slug, title, icon = item
+    w,h=228,57
+    bg=BURG if i==0 else RAISED
+    stroke=IVORY if i==0 else ASH
+    body=frame(w,h,bg)
+    # Simple line icons; the entire image is wrapped in an external README link.
+    marks={
+        "web": '<circle cx="24" cy="28" r="9"/><ellipse cx="24" cy="28" rx="4" ry="9"/><path d="M15 28h18"/>',
+        "in": '<rect x="15" y="19" width="18" height="18" rx="3"/><path d="M20 26v7m5-7v7m0-4q5-6 5 0v4"/><circle cx="20" cy="23" r=".8"/>',
+        "mail": '<rect x="14" y="21" width="20" height="15" rx="2"/><path d="m14 22 10 8 10-8"/>',
+        "code": '<path d="m21 22-7 6 7 6m6-12 7 6-7 6m-1-15-4 18"/>',
+    }
+    art=f'<g fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">{marks[icon]}</g>'
+    art+=text(44,34,title,15,IVORY,"Geist Mono")
+    art+=text(210,34,"↗",18,IVORY,"Geist","end")
+    body+=group(art,.62+i*.06)
+    return svg(w,h,title,body,("Geist","Geist Mono"))
+
 def main():
     dates,data=load()
     cards={"hero.svg":hero(),"activity.svg":activity(dates,data),"experience.svg":experience(),"graph.svg":graph(dates,data)}
+    for i,item in enumerate(CONTACTS): cards["contact-"+item[0]+".svg"]=contact(i,item)
     for i,item in enumerate(TILES): cards[item[0]+".svg"]=tile(i,item)
     for i,item in enumerate(PROJECTS): cards[item[0]+".svg"]=project(i,item)
     OUT.mkdir(parents=True,exist_ok=True)

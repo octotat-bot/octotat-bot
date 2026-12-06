@@ -1,6 +1,11 @@
 <a href="https://portfolio-website-five-bice-59.vercel.app"><img src="cards/hero.svg" width="100%" alt="Mukund Mangla — I build apps, agents and the things between. Full stack and AI/ML engineering."></a>
 
-[Portfolio](https://portfolio-website-five-bice-59.vercel.app) · [LinkedIn](https://www.linkedin.com/in/mukund-mangla/) · [Email](mailto:manglamukund123@gmail.com) · [LeetCode](https://leetcode.com/u/Hakka123/)
+<p align="center">
+  <a href="https://portfolio-website-five-bice-59.vercel.app"><img src="cards/contact-portfolio.svg" width="24%" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/mukund-mangla/"><img src="cards/contact-linkedin.svg" width="24%" alt="LinkedIn"></a>
+  <a href="mailto:manglamukund123@gmail.com"><img src="cards/contact-email.svg" width="24%" alt="Email"></a>
+  <a href="https://leetcode.com/u/Hakka123/"><img src="cards/contact-leetcode.svg" width="24%" alt="LeetCode"></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/octotat-bot/Ops-Pilot"><img src="cards/full-stack.svg" width="32.5%" alt="Full stack: workflows, APIs and reliable applications"></a>
