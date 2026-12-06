@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "name": "RepoMind",
+    "description": "Ask questions about any GitHub repo and get answers that cite exact files and line ranges.",
+    "url": "https://github.com/octotat-bot/RepoMind",
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "JavaScript",
+      "color": "#d4425f"
+    },
+    "featured": true
+  },
+  {
+    "name": "Marginalia",
+    "description": "Ask questions about your PDFs and get answers grounded strictly in the text, each citing its source file and page. Refuses to guess when the document doesn't cover it.",
+    "url": "https://github.com/octotat-bot/Marginalia",
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Python",
+      "color": "#d4425f"
+    },
+    "featured": true
+  },
+  {
+    "name": "aml-dl-project",
+    "description": "Indian river water-quality prediction with tree and PyTorch models, evaluated on held-out monitoring stations across ten splits.",
+    "url": "https://github.com/octotat-bot/aml-dl-project",
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Jupyter Notebook",
+      "color": "#d4425f"
+    },
+    "featured": true
+  },
+  {
+    "name": "DreamSignal",
+    "description": "Records, transcribes and analyses dreams from voice, using Whisper, embeddings and Gemini.",
+    "url": "https://github.com/octotat-bot/DreamSignal",
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "JavaScript",
+      "color": "#d4425f"
+    },
+    "featured": true
+  },
+  {
+    "name": "smart-resume-analyzer",
+    "description": "Scores a resume against a target role and shows the evidence behind every point, with optional cited AI feedback.",
+    "url": "https://github.com/octotat-bot/smart-resume-analyzer",
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "Python",
+      "color": "#d4425f"
+    },
+    "featured": true
+  },
+  {
+    "name": "Ops-Pilot",
+    "description": "Internal requests and approvals in React, Express and MongoDB, with assigned reviewers and versioned workflow templates.",
+    "url": "https://github.com/octotat-bot/Ops-Pilot",
+    "stargazerCount": 0,
+    "forkCount": 0,
+    "primaryLanguage": {
+      "name": "JavaScript",
+      "color": "#d4425f"
+    },
+    "featured": true
+  }
+]
