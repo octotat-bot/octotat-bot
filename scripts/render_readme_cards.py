@@ -227,20 +227,26 @@ def hero():
             f'<text x="{x + w/2:.0f}" y="308" text-anchor="middle" font-size="11" font-weight="600" letter-spacing="1.6" fill="{INK}">{e(t)}</text></g>'
         )
         x += w + 10
-    # handle
-    if not os.path.isfile(P("assets", "ascii-portrait.png")):
-        b += (
-        f'<text class="serif" x="760" y="160" text-anchor="middle" font-size="30" font-style="italic" fill="{INK}" '
-        f'style="{anim("fade", 1, 1.0)}">@{e(USER)}</text>'
-        f'<text x="760" y="186" text-anchor="middle" font-size="12" letter-spacing="1" fill="{MUTE}" '
-        f'style="{anim("fade", 1, 1.2)}">{e(CFG["site"].replace("https://", ""))}</text>'
-    )
-    # A future ASCII portrait can be added as assets/ascii-portrait.png.
-    # Embed the raster as a data URI so GitHub's SVG image mode needs no external asset.
-    portrait = P("assets", "ascii-portrait.png")
+    # ASCII portrait derived from the supplied left-facing photo.
+    # Keep it as real SVG text: no external image or font requests.
+    portrait = P("assets", "ascii-portrait.txt")
     if os.path.isfile(portrait):
-        raw = base64.b64encode(open(portrait,"rb").read()).decode()
+        rows = Path(portrait).read_text(encoding="utf-8").splitlines()
+        b += f'<g xml:space="preserve" fill="{INK}" opacity=".93" style="{anim("fade",1.1,.8)}">'
+        for i, row in enumerate(rows):
+            if row:
+                b += f'<text x="610" y="{32+i*7.15:.2f}" style="font-family:monospace" font-size="6.7" textLength="{len(row)*3.95:.2f}" lengthAdjust="spacingAndGlyphs">{e(row)}</text>'
+        b += "</g>"
+    elif os.path.isfile(P("assets", "ascii-portrait.png")):
+        raw = base64.b64encode(open(P("assets","ascii-portrait.png"),"rb").read()).decode()
         b += f'<image x="620" y="24" width="260" height="280" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{raw}" style="{anim("fade",.9,.9)}"/>'
+    else:
+        b += (
+            f'<text class="serif" x="760" y="160" text-anchor="middle" font-size="30" font-style="italic" fill="{INK}" '
+            f'style="{anim("fade", 1, 1.0)}">@{e(USER)}</text>'
+            f'<text x="760" y="186" text-anchor="middle" font-size="12" letter-spacing="1" fill="{MUTE}" '
+            f'style="{anim("fade", 1, 1.2)}">{e(CFG["site"].replace("https://", ""))}</text>'
+        )
     return svg(W, H, b, defs, f"{CFG['name']} - {CFG['tagline']}", ("serif", "serifi", "s4", "s6"))
 
 

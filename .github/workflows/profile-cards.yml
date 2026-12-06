@@ -7,7 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/**'
-      - 'assets/ascii-portrait.png'
+      - 'assets/ascii-portrait.*'
       - '.github/workflows/profile-cards.yml'
       - 'requirements-profile.txt'
 permissions:
