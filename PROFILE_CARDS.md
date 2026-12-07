@@ -2,7 +2,7 @@
 
 Design adapted from the supplied scripts/profile.json, render_readme_cards.py, fetch_fonts.py and fetch_data.py. Instrument Serif and Geist use pinned open-source font sources, subset into WOFF with pyftsubset. Font notices are in fonts/.
 
-The workflow requests a refresh every six hours at 00:17, 06:17, 12:17 and 18:17 UTC. The heatmap shows the last date in the fetched calendar. The workflow attempts GitHub GraphQL using the built-in token, or an optional repository Actions secret PROFILE_READ_TOKEN if provided. If GraphQL cannot retrieve the public calendar and pinned repositories, it uses the verified public calendar fallback and retains the last known pinned list. When there are no public pins, the cards show the configured featured public projects. Only add a narrowly scoped token if needed, never paste it into a chat or repository file.
+The workflow requests a refresh every six hours at 00:17, 06:17, 12:17 and 18:17 UTC. Both calendar sources request the 365 days ending on the current date in the profile timezone (Asia/Kolkata). The heatmap displays that end date. The workflow attempts GitHub GraphQL using the built-in token, or an optional repository Actions secret PROFILE_READ_TOKEN if provided. If GraphQL cannot retrieve the public calendar and pinned repositories, it uses the verified public calendar fallback and retains the last known pinned list. When there are no public pins, the cards show the configured featured public projects. Only add a narrowly scoped token if needed, never paste it into a chat or repository file.
 
 ## Static preview
 

@@ -21,6 +21,9 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          # A queued refresh may follow a bot commit on the same branch.
+          ref: ${{ github.ref_name }}
       - name: Install renderer dependencies
         run: python3 -m pip install -r requirements-profile.txt
       - name: Fetch profile data

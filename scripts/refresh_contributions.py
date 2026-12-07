@@ -10,9 +10,12 @@ import re
 import sys
 import urllib.request
 
-USER = "octotat-bot"
+from zoneinfo import ZoneInfo
+
 ROOT = Path(__file__).resolve().parents[1]
-TODAY = dt.datetime.now(dt.timezone.utc).date()
+PROFILE = json.loads((ROOT / "scripts" / "profile.json").read_text())
+USER = os.environ.get("GH_USER") or PROFILE["username"]
+TODAY = dt.datetime.now(ZoneInfo(PROFILE["timezone"])).date()
 START = TODAY - dt.timedelta(days=364)
 
 class CalendarParser(HTMLParser):
@@ -69,7 +72,7 @@ def fetch():
                 data.setdefault(date, value)
 
     base = f"https://github.com/users/{USER}/contributions"
-    urls = [base, f"{base}?from={START}&to={TODAY}"]
+    urls = [f"{base}?from={START}&to={TODAY}", base]
     for year in sorted({START.year, TODAY.year}):
         urls.append(f"{base}?from={year}-01-01&to={year}-12-31")
     for url in urls:

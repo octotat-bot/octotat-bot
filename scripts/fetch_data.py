@@ -3,12 +3,12 @@ import datetime as dt
 import json, os, urllib.request
 from pathlib import Path
 from featured_repos import public_featured
+from refresh_contributions import START, TODAY, USER
 
-LOGIN = os.environ.get("GH_USER") or json.load(open("scripts/profile.json"))["username"]
 TOKEN = os.environ["GH_TOKEN"]
 
 QUERY = """
-query($login:String!){
+query($login:String!, $from:DateTime!, $to:DateTime!){
   user(login:$login){
     login
     repositories(privacy:PUBLIC, ownerAffiliations:[OWNER]){ totalCount }
@@ -19,7 +19,7 @@ query($login:String!){
         primaryLanguage{ name color }
       }}
     }
-    contributionsCollection{
+    contributionsCollection(from:$from, to:$to){
       contributionCalendar{
         totalContributions
         weeks{ contributionDays{ date contributionCount } }
@@ -28,9 +28,12 @@ query($login:String!){
   }
 }"""
 
+# GitHub labels contribution days by date. Request whole date labels explicitly
+# so the runner's UTC midnight cannot cut off the profile's current day.
+variables = {"login": USER, "from": f"{START}T00:00:00Z", "to": f"{TODAY}T23:59:59Z"}
 req = urllib.request.Request(
     "https://api.github.com/graphql",
-    data=json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
+    data=json.dumps({"query": QUERY, "variables": variables}).encode(),
     headers={"Authorization": f"bearer {TOKEN}", "Content-Type": "application/json",
              "User-Agent": "profile-cards"},
 )
@@ -41,15 +44,14 @@ u = res["data"]["user"]
 cal = u["contributionsCollection"]["contributionCalendar"]
 days = sorted([d for w in cal["weeks"] for d in w["contributionDays"]], key=lambda d: d["date"])
 dates = [dt.date.fromisoformat(day["date"]) for day in days]
-today = dt.datetime.now(dt.timezone.utc).date()
-if (len(days) < 365 or not today <= dates[-1] <= today + dt.timedelta(days=1)
+if (not dates or dates[0] != START or dates[-1] != TODAY
         or any(b - a != dt.timedelta(days=1) for a, b in zip(dates, dates[1:]))):
     raise SystemExit("GraphQL returned an incomplete or stale contribution calendar")
 if sum(d["contributionCount"] for d in days) != cal["totalContributions"]:
     raise SystemExit("GraphQL calendar total does not match daily counts")
 
 pins = [repo for repo in u["pinnedItems"]["nodes"] if repo and not repo["isPrivate"]]
-projects = pins or public_featured(LOGIN)
+projects = pins or public_featured(USER)
 snapshot = {
     "total": cal["totalContributions"], "days": days, "repos": u["repositories"]["totalCount"],
     "followers": u["followers"]["totalCount"], "source": "graphql",
