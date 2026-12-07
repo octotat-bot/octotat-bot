@@ -7,6 +7,8 @@
 <a href="mailto:manglamukund123@gmail.com"><img src="./cards/contact-3.svg" width="24%" alt="Email"/></a>
 <a href="https://leetcode.com/u/Hakka123/"><img src="./cards/contact-4.svg" width="24%" alt="LeetCode"/></a>
 <br/>
+<img src="./cards/building.svg" width="100%" alt="Now building — Repetite"/>
+<br/>
 <img src="./cards/heatmap.svg" width="100%" alt="Contribution graph"/>
 <br/>
 <img src="./cards/activity.svg" width="100%" alt="Monthly contributions and streaks"/>
@@ -21,8 +23,6 @@
 <a href="https://github.com/octotat-bot/DreamSignal"><img src="./cards/repo-4.svg" width="49%" alt="DreamSignal"/></a>
 <a href="https://github.com/octotat-bot/smart-resume-analyzer"><img src="./cards/repo-5.svg" width="49%" alt="smart-resume-analyzer"/></a>
 <a href="https://github.com/octotat-bot/Ops-Pilot"><img src="./cards/repo-6.svg" width="49%" alt="Ops-Pilot"/></a>
-<br/>
-<img src="./cards/building.svg" width="100%" alt="Now building"/>
 
 </div>
 
