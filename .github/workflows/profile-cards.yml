@@ -2,7 +2,7 @@ name: Refresh profile contribution cards
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 1 * * *'
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
     paths:
@@ -26,7 +26,11 @@ jobs:
       - name: Fetch profile data
         env:
           GH_TOKEN: ${{ secrets.PROFILE_READ_TOKEN || github.token }}
-        run: python3 scripts/fetch_data.py || python3 scripts/fetch_public_fallback.py
+        run: |
+          if ! python3 scripts/fetch_data.py; then
+            echo "::warning::GraphQL refresh failed. Trying the public contribution calendar."
+            python3 scripts/fetch_public_fallback.py
+          fi
       - name: Prepare pinned fonts
         run: python3 scripts/fetch_fonts.py
       - name: Validate static cards

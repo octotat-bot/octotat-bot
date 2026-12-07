@@ -42,4 +42,4 @@ I built **Smart Resume Analyzer** to show how a resume earns its score for a tar
 </details>
 
 
-[Live contribution calendar](https://github.com/users/octotat-bot/contributions) · [Daily refresh](https://github.com/octotat-bot/octotat-bot/actions/workflows/profile-cards.yml) · [Card source and preview instructions](PROFILE_CARDS.md)
+[Live contribution calendar](https://github.com/users/octotat-bot/contributions) · [Scheduled refresh](https://github.com/octotat-bot/octotat-bot/actions/workflows/profile-cards.yml) · [Card source and preview instructions](PROFILE_CARDS.md)

@@ -52,7 +52,7 @@ def font_face(family, file, weight=400, style="normal"):
         opts.flavor = "woff"
         opts.layout_features = ["*"]
         opts.name_IDs = [1, 2]
-        font = TTFont(path)
+        font = TTFont(path, recalcTimestamp=False)
         sub = subset.Subsetter(opts)
         sub.populate(unicodes=list(range(0x20, 0x7F)) + [0xB7, 0x2014, 0x2019, 0x2022])
         sub.subset(font)
@@ -282,6 +282,8 @@ def heatmap():
             f'<rect class="c o" style="--d:{delay:.2f}s" x="{x0 + col*step}" y="{y0 + row*step}" '
             f'width="{size}" height="{size}" rx="3" fill="{HEAT[lv]}"/>'
         )
+    through = dt.date.fromisoformat(days[-1]["date"]).strftime("%d %b %Y")
+    b += f'<text x="32" y="{H-18}" font-size="11" fill="{MUTE}">Through {through}</text>'
     # legend
     lx = W - 32 - (5 * 15 + 60)
     b += f'<text x="{lx}" y="{H-18}" text-anchor="end" font-size="10" fill="{MUTE}">Less</text>'
@@ -430,20 +432,23 @@ def repo_card(i, repo):
 
 # ---------- now building ----------
 def building():
-    W, H = 900, 96
-    b = card_bg(W, H, 20)
-    b += f'<circle cx="38" cy="{H/2}" r="5" fill="{BURG_HI}" style="{anim("pulse", 1.6, 0, "ease-in-out", True)}"/>'
-    b += f'<text x="56" y="{H/2+4}" font-size="12" font-weight="600" letter-spacing="2" fill="{MUTE}">NOW BUILDING</text>'
-    x = 200
-    for i, n in enumerate(CFG["now_building"]):
-        w = 40 + len(n) * 12
-        b += (
-            f'<g class="o" style="{anim("pop", .5, 5.2 + i * .12)}">'
-            f'<rect x="{x}" y="{H/2-20}" width="{w}" height="40" rx="20" fill="{BURG_DEEP}" fill-opacity=".5" stroke="{BURG}" stroke-opacity=".8"/>'
-            f'<text class="serif" x="{x + w/2}" y="{H/2+7}" text-anchor="middle" font-size="22" fill="{INK}">{e(n)}</text></g>'
-        )
-        x += w + 12
-    return svg(W, H, b, "", "Currently building: " + ", ".join(CFG["now_building"]), ("serif", "s4", "s6"))
+    names = CFG["now_building"]
+    W, H = 900, 144 + 80 * max(0, len(names) - 1)
+    defs = f"""
+    <linearGradient id="feature"><stop stop-color="{BURG_DEEP}"/>
+      <stop offset=".65" stop-color="{CARD}"/><stop offset="1" stop-color="{BURG_DEEP}"/></linearGradient>
+    <clipPath id="feature-edge"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="21"/></clipPath>"""
+    b = f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="22" fill="url(#feature)" stroke="{BURG}"/>'
+    # Echoing arcs sit behind the title, clipped at the edge of the card.
+    b += f'<g clip-path="url(#feature-edge)" fill="none" stroke="{BURG_HI}" stroke-opacity=".35">'
+    for radius in range(48, 240, 24):
+        b += f'<circle cx="{W-85}" cy="{H+15}" r="{radius}"/>'
+    b += "</g>"
+    b += f'<circle cx="43" cy="32" r="5" fill="{BURG_HI}"/>'
+    b += f'<text x="60" y="37" font-size="14" font-weight="600" letter-spacing="2" fill="{INK}">NOW BUILDING</text>'
+    for i, name in enumerate(names):
+        b += f'<text class="serif" x="36" y="{113 + 80*i}" font-size="76" font-style="italic" fill="{INK}">{e(name)}</text>'
+    return svg(W, H, b, defs, "Now building — " + ", ".join(names), ("serifi", "s6"))
 
 
 # ---------- write everything ----------
@@ -489,6 +494,9 @@ def main():
     for i,(name,link) in enumerate(CFG["contact"]):
         lines.append(f'<a href="{e(link)}"><img src="./cards/contact-{i+1}.svg" width="24%" alt="{e(name)}"/></a>')
     lines.append("<br/>")
+    projects = e(", ".join(CFG["now_building"]))
+    lines.append(f'<img src="./cards/building.svg" width="100%" alt="Now building — {projects}"/>')
+    lines.append("<br/>")
     lines.append(f'<img src="./cards/heatmap.svg" width="100%" alt="Contribution graph"/>')
     lines.append("<br/>")
     lines.append(f'<img src="./cards/activity.svg" width="100%" alt="Monthly contributions and streaks"/>')
@@ -500,8 +508,6 @@ def main():
         url = repo["url"]
         nm = repo["name"]
         lines.append(f'<a href="{url}"><img src="./cards/repo-{i+1}.svg" width="49%" alt="{e(nm)}"/></a>')
-    lines.append("<br/>")
-    lines.append(f'<img src="./cards/building.svg" width="100%" alt="Now building"/>')
     lines += ["", "</div>", ""]
     if os.environ.get("CARD_OUTPUT_DIR"):
         return

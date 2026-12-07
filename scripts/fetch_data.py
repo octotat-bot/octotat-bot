@@ -1,5 +1,8 @@
 """Pull contribution calendar, pinned repos and counts via GitHub GraphQL -> data/*.json"""
+import datetime as dt
 import json, os, urllib.request
+from pathlib import Path
+from featured_repos import public_featured
 
 LOGIN = os.environ.get("GH_USER") or json.load(open("scripts/profile.json"))["username"]
 TOKEN = os.environ["GH_TOKEN"]
@@ -8,11 +11,11 @@ QUERY = """
 query($login:String!){
   user(login:$login){
     login
-    repositories(privacy:PUBLIC, ownerAffiliation:OWNER){ totalCount }
+    repositories(privacy:PUBLIC, ownerAffiliations:[OWNER]){ totalCount }
     followers{ totalCount }
     pinnedItems(first:6, types:REPOSITORY){
       nodes{ ... on Repository{
-        name description url stargazerCount forkCount
+        name description url stargazerCount forkCount isPrivate
         primaryLanguage{ name color }
       }}
     }
@@ -37,13 +40,22 @@ if "errors" in res:
 u = res["data"]["user"]
 cal = u["contributionsCollection"]["contributionCalendar"]
 days = sorted([d for w in cal["weeks"] for d in w["contributionDays"]], key=lambda d: d["date"])
-if not days or len({d["date"] for d in days}) != len(days) or sum(d["contributionCount"] for d in days) != cal["totalContributions"]:
+dates = [dt.date.fromisoformat(day["date"]) for day in days]
+today = dt.datetime.now(dt.timezone.utc).date()
+if (len(days) < 365 or not today <= dates[-1] <= today + dt.timedelta(days=1)
+        or any(b - a != dt.timedelta(days=1) for a, b in zip(dates, dates[1:]))):
+    raise SystemExit("GraphQL returned an incomplete or stale contribution calendar")
+if sum(d["contributionCount"] for d in days) != cal["totalContributions"]:
     raise SystemExit("GraphQL calendar total does not match daily counts")
 
-os.makedirs("data", exist_ok=True)
-json.dump({"total": cal["totalContributions"], "days": days,
-           "repos": u["repositories"]["totalCount"],
-           "followers": u["followers"]["totalCount"]},
-          open("data/contributions.json", "w"), indent=1)
-json.dump(u["pinnedItems"]["nodes"], open("data/pinned.json", "w"), indent=1)
-print("ok", cal["totalContributions"], "contributions,", len(u["pinnedItems"]["nodes"]), "pinned")
+pins = [repo for repo in u["pinnedItems"]["nodes"] if repo and not repo["isPrivate"]]
+projects = pins or public_featured(LOGIN)
+snapshot = {
+    "total": cal["totalContributions"], "days": days, "repos": u["repositories"]["totalCount"],
+    "followers": u["followers"]["totalCount"], "source": "graphql",
+}
+out = Path("data")
+out.mkdir(exist_ok=True)
+(out / "contributions.json").write_text(json.dumps(snapshot, indent=2) + "\n")
+(out / "pinned.json").write_text(json.dumps(projects, indent=2) + "\n")
+print(f"GraphQL: {snapshot['total']} contributions through {dates[-1]}, {len(days)} days, {len(pins)} public pins")

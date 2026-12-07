@@ -25,8 +25,8 @@ for name,(path,weight) in FONTS.items():
         with urllib.request.urlopen(url,timeout=40) as response:
             source.write_bytes(response.read())
         if weight:
-            with TTFont(source) as f:
+            with TTFont(source, recalcTimestamp=False) as f:
                 static=instantiateVariableFont(f,{"wght":weight})
                 static.save(source)
-        subprocess.run(["pyftsubset",str(source),"--output-file="+str(dest),"--flavor=woff","--unicodes=U+0020-007E,U+00A0,U+00B7,U+2013-2014,U+2019,U+2022,U+2197","--layout-features=*","--name-IDs=*"],check=True)
+        subprocess.run(["pyftsubset",str(source),"--output-file="+str(dest),"--flavor=woff","--no-recalc-timestamp","--unicodes=U+0020-007E,U+00A0,U+00B7,U+2013-2014,U+2019,U+2022,U+2197","--layout-features=*","--name-IDs=*"],check=True)
         print("Prepared",name)
