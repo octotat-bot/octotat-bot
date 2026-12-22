@@ -1,10 +1,6 @@
 {
-  "total": 979,
+  "total": 950,
   "days": [
-    {
-      "date": "2025-12-22",
-      "contributionCount": 29
-    },
     {
       "date": "2025-12-23",
       "contributionCount": 9
@@ -1459,6 +1455,10 @@
     },
     {
       "date": "2026-12-21",
+      "contributionCount": 0
+    },
+    {
+      "date": "2026-12-22",
       "contributionCount": 0
     }
   ],
